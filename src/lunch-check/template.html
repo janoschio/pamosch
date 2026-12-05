@@ -115,11 +115,13 @@ h1 .w>span{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.15,1) both;a
 
 .board-area{flex:1;min-height:0;display:flex;overflow:auto;scrollbar-width:none;padding:4px}
 .board-area::-webkit-scrollbar{display:none}
+.board-area.scrolls{-webkit-mask:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent);mask:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .board{margin:auto;display:grid;grid-template-columns:repeat(var(--cols),var(--cell));grid-template-rows:repeat(var(--rows),var(--cell));perspective:900px}
 .cell{position:relative;background:var(--white);outline:var(--line) solid var(--ink);outline-offset:calc(var(--line) / -2);
   display:flex;align-items:center;justify-content:center;font:700 calc(var(--cell)*.54)/1 var(--display);letter-spacing:-.02em;
   cursor:pointer;touch-action:manipulation;transition:background-color .18s,color .18s}
 .cell .n{position:absolute;top:calc(var(--cell)*.06);left:calc(var(--cell)*.08);font:600 calc(var(--cell)*.23)/1 var(--sans);font-variant-numeric:tabular-nums}
+.cell{scroll-margin:calc(var(--cell) * 1.2)}   /* keeps the current cell clear of the fade */
 .cell .l{position:relative;z-index:1}
 .cell.sol::before{content:"";position:absolute;inset:19%;border-radius:50%;border:max(1.5px,calc(var(--cell)*.045)) solid var(--red);transition:border-color .18s}
 .cell .s{position:absolute;right:calc(var(--cell)*.07);bottom:calc(var(--cell)*.05);font:700 calc(var(--cell)*.21)/1 var(--sans);color:var(--red);font-variant-numeric:tabular-nums;transition:color .18s}
@@ -540,35 +542,10 @@ function wrongWord(w) {
 }
 function progress() {
   $('count').textContent = `${solved.size}/${words.length}`;
-  logoProgress(solved.size / words.length);
   clueItems.forEach((li, k) => li.classList.toggle('done', solved.has(k)));
   $('finaleBtn').hidden = !allDone();
   $('hintBtn').hidden = allDone();   // nothing left to reveal
   if (allDone() && cur >= 0) paint();
-}
-
-// The header logo's dot fills red as words are solved; with the last word the logo is complete.
-let logoPie = null;
-function logoProgress(f) {
-  if (!logoPie) {
-    const path = document.querySelector('.top .logo .dot');
-    const b = path && path.getBBox();
-    if (!b || !b.width) return;            // not laid out yet
-    const NS = 'http://www.w3.org/2000/svg', cx = b.x + b.width / 2, cy = b.y + b.height / 2, R = Math.min(b.width, b.height) / 2;
-    const pie = document.createElementNS(NS, 'circle');
-    [[pie, R / 2, R]].forEach(([c, r, w]) => {
-      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
-      c.setAttribute('fill', 'none'); c.setAttribute('stroke', 'var(--red)'); c.setAttribute('stroke-width', w);
-    });
-    pie.setAttribute('transform', `rotate(90 ${cx} ${cy})`);
-    pie.style.transition = 'stroke-dasharray .8s cubic-bezier(.2,.8,.2,1)';
-    logoPie = { pie, C: Math.PI * R };
-    pie.setAttribute('stroke-dasharray', `0 ${logoPie.C}`);
-    path.parentNode.append(pie);
-    requestAnimationFrame(() => logoProgress(f));
-    return;
-  }
-  logoPie.pie.setAttribute('stroke-dasharray', `${f * logoPie.C} ${logoPie.C}`);
 }
 
 // ---------------------------------------------------------------- input
@@ -614,7 +591,7 @@ function viewport() {
   document.body.classList.toggle('typing', on);
   if (on && vv) { g.style.top = vv.offsetTop + 'px'; g.style.height = vv.height + 'px'; g.style.bottom = 'auto'; }
   else g.style.top = g.style.height = g.style.bottom = '';
-  if (started) { fit(); if (cur >= 0) els[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  if (started) { fit(); if (cur >= 0) els[cur].scrollIntoView({ block: 'center', inline: 'nearest' }); }
 }
 ime.addEventListener('focus', () => setTimeout(viewport, 50));
 ime.addEventListener('blur', viewport);
@@ -649,10 +626,12 @@ function drawSound() {
 function fit() {
   const area = $('boardArea');
   const W = area.clientWidth - 12, H = area.clientHeight - 12;
-  const span = n => n;   // cells share their borders, no gap
-  let cell = Math.floor(Math.min(W / span(P.w), H / span(P.h), 62));
-  cell = Math.max(cell, touch ? 26 : 20);
+  // cells share their borders, so the board is exactly cols × cell wide
+  let cell = Math.floor(Math.min(W / P.w, H / P.h, 62));
+  // never smaller than readable, but always as wide as the screen allows
+  cell = Math.max(cell, Math.max(16, Math.min(touch ? 26 : 20, Math.floor(W / P.w))));
   document.documentElement.style.setProperty('--cell', cell + 'px');
+  area.classList.toggle('scrolls', cell * P.h > H + 12);
 }
 addEventListener('resize', () => { if (started) { fit(); if (cur >= 0) els[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } });
 
