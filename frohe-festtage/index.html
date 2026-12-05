@@ -83,8 +83,8 @@ h1 .w>span{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.15,1) both;a
 .top{position:relative;display:flex;align-items:center;gap:6px;padding-bottom:12px}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform-origin:left}
 #game.enter .top::after{animation:wipe .8s cubic-bezier(.6,0,.2,1) both}
-#game.enter .top>:not(.logo),#game.enter .cluebar,#game.enter .solution,#game.enter .clues,#game.enter .touch-note{animation:enter .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--e,.3s)}
-#game.enter .cluebar{--e:.35s} #game.enter .clues{--e:.5s} #game.enter .solution{--e:.7s} #game.enter .touch-note{--e:.8s}
+#game.enter .top>:not(.logo),#game.enter .cluebar,#game.enter .solution,#game.enter .clues{animation:enter .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--e,.3s)}
+#game.enter .cluebar{--e:.35s} #game.enter .clues{--e:.5s} #game.enter .solution{--e:.7s}
 @keyframes wipe{from{transform:scaleX(0)}}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 .top .logo{flex:none;margin-right:auto}
@@ -168,13 +168,10 @@ h1 .w>span{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.15,1) both;a
 .clues li.on b{color:var(--red)}
 .clues li.done span{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--grey)}
 .clues li.done b{color:var(--grey)}
-.note{font-size:12px;color:var(--grey);margin:18px 0 0;line-height:1.5}
 
 /* ---------- touch: the phone's own keyboard types into a hidden field ---------- */
 .ime{position:absolute;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;caret-color:transparent;pointer-events:none}
-.touch-note{display:none;margin:0;text-align:center;font-size:12px;line-height:1.45;color:var(--grey);text-wrap:balance}
-.touch .touch-note{display:block}
-.typing .touch-note,.typing .solution{display:none}
+.typing .solution{display:none}
 
 /* ---------- finale: a card over the solved grid ---------- */
 #finale{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .6s}
@@ -259,7 +256,6 @@ h1 .w>span{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.15,1) both;a
     <aside class="clues" id="clues"></aside>
   </div>
 
-  <p class="touch-note" id="touchNote"></p>
   <input class="ime" id="ime" type="text" aria-label="Buchstaben eingeben" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">
 </main>
 
@@ -355,7 +351,6 @@ function drawCell(i, pop) {
 }
 
 // ---------------------------------------------------------------- clue list
-const UMLAUT = 'Ä, Ö und Ü zählen als zwei Felder: Ä = AE, Ö = OE, Ü = UE.';
 const clueItems = new Map();
 (() => {
   const box = $('clues');
@@ -374,9 +369,6 @@ const clueItems = new Map();
     });
     box.appendChild(ol);
   });
-  const n = document.createElement('p'); n.className = 'note';
-  n.textContent = 'Die Buchstaben in den roten Kreisen ergeben das Lösungswort. Einfach lostippen: Leertaste wechselt die Richtung, Tab springt zum nächsten Wort.' + (P.umlaut ? ' ' + UMLAUT : '');
-  box.appendChild(n);
 })();
 
 // ---------------------------------------------------------------- solution bar
@@ -597,7 +589,6 @@ ime.addEventListener('focus', () => setTimeout(viewport, 50));
 ime.addEventListener('blur', viewport);
 if (window.visualViewport) { visualViewport.addEventListener('resize', viewport); visualViewport.addEventListener('scroll', viewport); }
 if (touch) {
-  $('touchNote').textContent = 'Feld antippen und lostippen. Nochmals antippen wechselt die Richtung. Die roten Kreise ergeben das Lösungswort.' + (P.umlaut ? ' Ü wird automatisch zu UE, Ä zu AE, Ö zu OE.' : '');
   els.forEach(el => el.addEventListener('click', focusIme));
   solBoxes.forEach(b => b.addEventListener('click', focusIme));
   // these buttons must not take the focus, or the keyboard would close
