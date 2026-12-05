@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
-"""Build planning/index.html from src/.
+"""Build the generated pages from src/.
 
-src/planning.template.html  page markup, styles and app code
-src/schedule.js             pure scheduling logic (tested in tests/), inlined at /*SCHED*/
+planning/index.html
+  src/planning.template.html  page markup, styles and app code
+  src/schedule.js             pure scheduling logic (tested in tests/), inlined at /*SCHED*/
+
+frohe-festtage/index.html (the Lunch-Check Christmas crossword)
+  src/lunch-check/raetsel.txt    solution word, questions and answers, texts
+  src/lunch-check/template.html  page markup, styles and app code
+  src/crossword.py               lays out and checks the crossword (tested in tests/)
 
 Run: python3 build.py
 """
+import html
+import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / 'src'))
+import crossword  # noqa: E402
 
 ROOT = Path(__file__).parent
 SUPABASE_URL = 'https://bockhqjqeqwgjtlvgdfz.supabase.co'
@@ -21,7 +33,7 @@ def current_key():
     return html[start:html.index("'", start)]
 
 
-def main():
+def build_planning():
     template = (ROOT / 'src/planning.template.html').read_text()
     sched = (ROOT / 'src/schedule.js').read_text()
     core = sched.split('/*SCHED-START*/')[1].split('/*SCHED-END*/')[0].strip()
@@ -40,6 +52,36 @@ def main():
     )
     (ROOT / 'planning/index.html').write_text(page)
     print('built planning/index.html', len(page), 'bytes')
+
+
+def build_lunch_check():
+    try:
+        p = crossword.build((ROOT / 'src/lunch-check/raetsel.txt').read_text())
+    except crossword.ContentError as e:
+        sys.exit(f'\nRätsel: {e}\n(nichts gebaut; src/lunch-check/raetsel.txt anpassen und nochmals python3 build.py)')
+    data = {k: v for k, v in p.items() if k not in ('letters', 'crossings')}
+    # shifted letters, decoded in the page: keeps the answers out of plain sight in the source
+    data['key'] = ''.join(chr((ord(ch) - 65 + 7 * i + 11) % 26 + 65) for i, ch in enumerate(p['letters']))
+    blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    template = (ROOT / 'src/lunch-check/template.html').read_text()
+    # the pamosch wordmark, used several times on the page: decorative, so no title or ids
+    logo = (ROOT / 'logo.svg').read_text().strip()
+    logo = logo.replace(' role="img" aria-labelledby="logo-title"', ' aria-hidden="true"')
+    logo = logo.replace('<title id="logo-title">pamosch</title>', '')
+    logo = logo.replace('<path ', '<path class="dot" ', 1)  # the first path is the logo's dot
+    page = (template.replace('/*TITLE*/', html.escape(p['title'] or 'Weihnachtsrätsel'))
+            .replace('/*LOGO*/', logo).replace('/*PUZZLE*/', blob))
+    out = ROOT / 'frohe-festtage/index.html'
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(page)
+    print(f"built frohe-festtage/index.html: {p['w']}×{p['h']}, {len(p['words'])} Wörter, "
+          f"{p['crossings']} Kreuzungen, Lösungswort {p['solutionText']!r} (klein = Felder mit rotem Kreis)")
+    print(crossword.preview(p))
+
+
+def main():
+    build_planning()
+    build_lunch_check()
 
 
 if __name__ == '__main__':

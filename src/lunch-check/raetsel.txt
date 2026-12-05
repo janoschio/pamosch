@@ -1,0 +1,43 @@
+# Weihnachtsrätsel für Lunch-Check  →  www.pamosch.com/frohe-festtage/
+#
+# Alles auf dieser Seite darf geändert werden. Danach im Projektordner:
+#     python3 build.py
+# Das Raster wird jedes Mal neu und sauber zusammengebaut und geprüft.
+# Wenn etwas nicht passt, sagt der Build genau, was zu ändern ist.
+#
+# Regeln
+# - Fragen: eine pro Zeile, „Antwort = Frage“. Reihenfolge egal.
+# - Antworten dürfen Umlaute und Leerzeichen haben: Ä wird AE, ß wird SS,
+#   Leerzeichen und Bindestriche fallen weg („Guete Rutsch“ → GUETERUTSCH).
+# - Gut sind 10 bis 16 Antworten mit 4 bis 12 Buchstaben.
+# - Das Lösungswort wird aus Buchstaben im Raster gebildet (Felder mit rotem Kreis).
+#   Leerzeichen im Lösungswort trennen die Wörter in der Lösungsleiste.
+# - Gefällt das Raster nicht: VARIANTE auf eine andere Zahl setzen.
+# - Zeilen mit # sind Notizen und werden ignoriert.
+#
+# Texte: an das ganze Team (ihr), Hochdeutsch mit ss.
+# Die Fragen unten sind noch PLATZHALTER.
+
+LÖSUNGSWORT: Frohe Festtage
+
+TITEL: Frohe Festtage, Lunch-Check!
+UNTERTITEL: Wir haben euch etwas eingepackt.
+GRUSS: Die Zusammenarbeit mit euch hat uns dieses Jahr viel Freude gemacht. Danke dafür.
+GRUSS: Wir freuen uns auf die nächsten Projekte mit euch.
+
+VARIANTE: 1
+
+Grittibänz = Teigmann, der am 6. Dezember auf dem Tisch steht
+Samichlaus = Kommt am 6. Dezember mit Sack und Rute
+Mailänderli = Das beliebteste Schweizer Weihnachtsguetzli
+Zimtstern = Guetzli in Sternform, mit Zimt und Mandeln
+Fondue = Man rührt mit der Gabel im Caquelon
+Raclette = Geschmolzener Käse, über Kartoffeln geschabt
+Glühwein = Heisses Getränk vom Weihnachtsmarkt
+Mittagspause = Dafür gibt es Lunch-Check
+Feuerwerk = Es knallt und funkelt an Silvester
+Tannenbaum = Wird im Dezember ins Wohnzimmer geholt
+Geschenk = Liegt am 24. unter dem Baum
+Znüni = Kleiner Imbiss am Vormittag
+Kerze = Im Advent brennt jede Woche eine mehr
+Schlitten = Damit saust man den Hang hinunter
