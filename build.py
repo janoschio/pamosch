@@ -69,7 +69,26 @@ def build_lunch_check():
     logo = logo.replace(' role="img" aria-labelledby="logo-title"', ' aria-hidden="true"')
     logo = logo.replace('<title id="logo-title">pamosch</title>', '')
     logo = logo.replace('<path ', '<path class="dot" ', 1)  # the first path is the logo's dot
-    page = (template.replace('/*TITLE*/', html.escape(p['title'] or 'Weihnachtsrätsel'))
+    # link preview in Teams, Slack, WhatsApp etc.; the image is src/lunch-check/preview.html rendered to PNG
+    url = 'https://www.pamosch.com/frohe-festtage/'
+    title, desc = html.escape(p['title'] or 'Weihnachtsrätsel'), html.escape(p['subtitle'] or '')
+    social = '\n'.join([
+        f'<meta name="description" content="{desc}">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="pamosch">',
+        '<meta property="og:locale" content="de_CH">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:title" content="{title}">',
+        f'<meta property="og:description" content="{desc}">',
+        f'<meta property="og:image" content="{url}preview.png">',
+        '<meta property="og:image:type" content="image/png">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="Ein schwarzes Geschenk mit roter Schleife über dem pamosch Logo">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<link rel="canonical" href="{url}">',
+    ])
+    page = (template.replace('/*SOCIAL*/', social).replace('/*TITLE*/', title)
             .replace('/*LOGO*/', logo).replace('/*PUZZLE*/', blob))
     out = ROOT / 'frohe-festtage/index.html'
     out.parent.mkdir(exist_ok=True)
