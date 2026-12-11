@@ -711,10 +711,19 @@ function finale(again) {
     const f = $('finale');
     f.style.setProperty('--late', (1100 + n * 55) + 'ms');
     f.hidden = false;
+    fitAnswer();
     requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('on')));
     setTimeout(() => fx.rain(again === true ? 120 : 220), 700);
   }, wait);
 }
+// A long solution word shrinks until its longest word fits the card.
+function fitAnswer() {
+  const ans = $('answer');
+  ans.style.fontSize = '';
+  const widest = Math.max(...[...ans.children].map(w => w.scrollWidth));
+  if (widest > ans.clientWidth) ans.style.fontSize = parseFloat(getComputedStyle(ans).fontSize) * ans.clientWidth / widest * .98 + 'px';
+}
+addEventListener('resize', () => { if (finaleOpen) fitAnswer(); });
 // Start over on this device: empty grid, wrapped gift.
 function restart() {
   store.del(STORE);
