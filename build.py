@@ -60,6 +60,8 @@ def build_lunch_check():
     except crossword.ContentError as e:
         sys.exit(f'\nRätsel: {e}\n(nichts gebaut; src/lunch-check/raetsel.txt anpassen und nochmals python3 build.py)')
     data = {k: v for k, v in p.items() if k not in ('letters', 'crossings')}
+    for w in data['words']:   # keep "80 %" together when the clue wraps
+        w['clue'] = w['clue'].replace(' %', '\u00a0%')
     # shifted letters, decoded in the page: keeps the answers out of plain sight in the source
     data['key'] = ''.join(chr((ord(ch) - 65 + 7 * i + 11) % 26 + 65) for i, ch in enumerate(p['letters']))
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

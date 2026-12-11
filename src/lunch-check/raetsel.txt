@@ -16,7 +16,6 @@
 # - Zeilen mit # sind Notizen und werden ignoriert.
 #
 # Texte: an das ganze Team (ihr), Hochdeutsch mit ss.
-# Die Fragen unten sind noch PLATZHALTER.
 
 LÖSUNGSWORT: Frohe Festtage
 
@@ -27,17 +26,19 @@ GRUSS: Wir freuen uns auf die nächsten Projekte mit euch.
 
 VARIANTE: 1
 
-Grittibänz = Teigmann, der am 6. Dezember auf dem Tisch steht
-Samichlaus = Kommt am 6. Dezember mit Sack und Rute
-Mailänderli = Das beliebteste Schweizer Weihnachtsguetzli
-Zimtstern = Guetzli in Sternform, mit Zimt und Mandeln
-Fondue = Man rührt mit der Gabel im Caquelon
-Raclette = Geschmolzener Käse, über Kartoffeln geschabt
-Glühwein = Heisses Getränk vom Weihnachtsmarkt
-Mittagspause = Dafür gibt es Lunch-Check
-Feuerwerk = Es knallt und funkelt an Silvester
-Tannenbaum = Wird im Dezember ins Wohnzimmer geholt
-Geschenk = Liegt am 24. unter dem Baum
-Znüni = Kleiner Imbiss am Vormittag
-Kerze = Im Advent brennt jede Woche eine mehr
-Schlitten = Damit saust man den Hang hinunter
+Location = Ein Überbegriff für Restaurants und Ortschaften, der für ordentlich Gesprächsstoff sorgte.
+pamosch = Zwei Designer:innen, ein Name.
+Quality = Tims Spezialgebiet, für das er sogar einen Chief-Titel trägt.
+Taschenlampe = «Wenn du eine App wärst, welche wärst du?» – Tobias' legendäre Antwort beim App-Kick-off.
+Pizza = Die kulinarische Konstante unserer letzten In-Person-Workshops.
+Akzeptanzstellen = Klingt grässlich, ist fachlich korrekt und bis heute alternativlos.
+Restaurantverzeichnis = Das Projekt, mit dem alles begann.
+GUKA = Vier Buchstaben für unser wohl kreativstes Teilprojekt.
+Top-up = Erst ausgeben, dann etwas bekommen.
+pensumsbasiert = Wer 80 % arbeitet, bekommt hier nicht 100 %.
+Standortfreigabe = Ohne sie tappt die App geografisch im Dunkeln.
+Restaurantdetailseite = Die letzte Station vor der kulinarischen Entscheidung.
+POC = Drei Buchstaben zwischen Idee und technischer Realität.
+Komponenten = Einmal gestalten, hundertmal verwenden.
+Designsystem = Damit wir nicht jeden Button neu erfinden müssen.
+Informationarchitektur = Wenn aus hundert guten Ideen eine sinnvolle App werden soll.

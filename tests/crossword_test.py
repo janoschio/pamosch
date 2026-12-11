@@ -44,7 +44,6 @@ assert x.normalize('straße') == 'STRASSE'
 real = (ROOT / 'src/lunch-check/raetsel.txt').read_text()
 p = x.build(real)
 assert p['title'] and p['greeting']
-assert p['umlaut']
 
 # same text, same puzzle; another VARIANTE, (usually) another layout
 assert x.build(real) == p
@@ -55,6 +54,7 @@ assert x.build(text)['id'] != x.build(text + '\nVARIANTE: 7')['id']
 # solution word: spaces make groups, letters come from the grid
 p = x.build('LÖSUNGSWORT: Gute Zeit\n' + WORDS)
 assert p['groups'] == [4, 4]
+assert p['umlaut']   # Grittibänz, Glühwein
 assert ''.join(p['letters'][i] for i in p['solution']) == 'GUTEZEIT'
 
 # content errors say what to fix

@@ -116,7 +116,9 @@ h1 .w>span{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.15,1) both;a
 
 .board-area{flex:1;min-height:0;display:flex;overflow:auto;scrollbar-width:none;padding:4px}
 .board-area::-webkit-scrollbar{display:none}
-.board-area.scrolls{-webkit-mask:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent);mask:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.board-area.scrolls-y{-webkit-mask:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent);mask:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.board-area.scrolls-x{-webkit-mask:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.board-area.scrolls-x.scrolls-y{-webkit-mask:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent),linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 18px,#000 calc(100% - 18px),transparent),linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-composite:intersect}
 .board{margin:auto;display:grid;grid-template-columns:repeat(var(--cols),var(--cell));grid-template-rows:repeat(var(--rows),var(--cell));perspective:900px}
 .cell{position:relative;background:var(--white);outline:var(--line) solid var(--ink);outline-offset:calc(var(--line) / -2);
   display:flex;align-items:center;justify-content:center;font:700 calc(var(--cell)*.54)/1 var(--display);letter-spacing:-.02em;
@@ -619,11 +621,14 @@ function fit() {
   const area = $('boardArea');
   const W = area.clientWidth - 12, H = area.clientHeight - 12;
   // cells share their borders, so the board is exactly cols × cell wide
-  let cell = Math.floor(Math.min(W / P.w, H / P.h, 62));
-  // never smaller than readable, but always as wide as the screen allows
-  cell = Math.max(cell, Math.max(16, Math.min(touch ? 26 : 20, Math.floor(W / P.w))));
+  const whole = Math.floor(Math.min(W / P.w, H / P.h, 62));   // the whole board in view
+  const across = Math.max(12, Math.floor(W / P.w));            // as wide as the screen
+  // keyboard open: zoom in to a size that is easy to tap; the board pans with the cursor
+  const cell = document.body.classList.contains('typing') ? Math.max(whole, 26)
+    : Math.max(whole, Math.min(touch ? 26 : 20, across));
   document.documentElement.style.setProperty('--cell', cell + 'px');
-  area.classList.toggle('scrolls', cell * P.h > H + 12);
+  area.classList.toggle('scrolls-y', cell * P.h > H + 12);
+  area.classList.toggle('scrolls-x', cell * P.w > W + 12);
 }
 addEventListener('resize', () => { if (started) { fit(); if (cur >= 0) els[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } });
 
