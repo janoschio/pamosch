@@ -17,14 +17,14 @@
 #
 # Texte: an das ganze Team (ihr), Hochdeutsch mit ss.
 
-LÖSUNGSWORT: Frohe Festtage
+LÖSUNGSWORT: Arbeitgebersubvention
 
 TITEL: Frohe Festtage, Lunch-Check!
 UNTERTITEL: Wir haben euch etwas eingepackt.
 GRUSS: Die Zusammenarbeit mit euch hat uns dieses Jahr viel Freude gemacht. Danke dafür.
 GRUSS: Wir freuen uns auf die nächsten Projekte mit euch.
 
-VARIANTE: 1
+VARIANTE: 8
 
 Location = Ein Überbegriff für Restaurants und Ortschaften, der für ordentlich Gesprächsstoff sorgte.
 pamosch = Zwei Designer:innen, ein Name.
@@ -42,3 +42,4 @@ POC = Drei Buchstaben zwischen Idee und technischer Realität.
 Komponenten = Einmal gestalten, hundertmal verwenden.
 Designsystem = Damit wir nicht jeden Button neu erfinden müssen.
 Informationarchitektur = Wenn aus hundert guten Ideen eine sinnvolle App werden soll.
+Beitragsmodelle = Klingt überschaubar, bis man sämtliche Varianten visualisieren muss.

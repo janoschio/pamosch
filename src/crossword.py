@@ -22,9 +22,10 @@ KEYS = {
     'VARIANTE': 'variant',
 }
 TARGET_RATIO = 1.15   # width / height the layout aims for: works on phones and desktops
-ATTEMPTS = 400        # layout searches per build; the best one wins
+ATTEMPTS = 150        # layout searches per build; the best one wins
 MIN_WORDS = 4
-W_CROSS, W_GROW, W_RATIO, L_AREA = 5, 0.4, 2, 0.1  # tuned by hand on sample word lists
+W_CROSS, W_GROW, W_RATIO, L_AREA = 70, 0.4, 2, 0.04  # crossings first; tuned on the Lunch-Check words
+L_CROSS = 8           # how much a crossing counts when the finished layouts are compared
 
 
 class ContentError(Exception):
@@ -192,6 +193,65 @@ def attempt(keys, rng):
     return lay, []
 
 
+
+def word_cells(key, r, c, d):
+    dr, dc = STEP[d]
+    return [(r + dr * i, c + dc * i) for i in range(len(key))]
+
+
+def rebuild(keys, lay, skip):
+    """The layout without one word, or None if the others no longer hang together."""
+    out = Layout()
+    for wi, (r, c, d) in lay.placed.items():
+        if wi == skip:
+            continue
+        x = out.fits(keys[wi], r, c, d)
+        if x < 0:
+            return None
+        out.place(wi, keys[wi], r, c, d, x)
+    owners = {}
+    for wi, (r, c, d) in out.placed.items():
+        for q in word_cells(keys[wi], r, c, d):
+            owners.setdefault(q, []).append(wi)
+    seen, todo = set(), [next(iter(out.placed))]
+    while todo:
+        wi = todo.pop()
+        if wi in seen:
+            continue
+        seen.add(wi)
+        r, c, d = out.placed[wi]
+        todo += [o for q in word_cells(keys[wi], r, c, d) for o in owners[q] if o not in seen]
+    return out if len(seen) == len(out.placed) else None
+
+
+def improve(keys, lay, rng, rounds=4):
+    """Take single words out again and put them back where they cross more words."""
+    for _ in range(rounds):
+        moved = False
+        for wi in rng.sample(sorted(lay.placed), len(lay.placed)):
+            r, c, d = lay.placed[wi]
+            mine = sum(len(lay.dirs[q]) == 2 for q in word_cells(keys[wi], r, c, d))
+            rest = rebuild(keys, lay, wi)
+            if rest is None:
+                continue
+            h, w, _ = shape(rest.bounds)
+            best = None
+            for (r2, c2, d2, x) in rest.spots(keys[wi]):
+                if x <= mine:
+                    continue
+                nh, nw, ratio = shape(rest.grown(keys[wi], r2, c2, d2))
+                sc = x * W_CROSS - (nh * nw - h * w) * W_GROW - ratio * W_RATIO
+                if best is None or sc > best[0]:
+                    best = (sc, r2, c2, d2, x)
+            if best:
+                _, r2, c2, d2, x = best
+                rest.place(wi, keys[wi], r2, c2, d2, x)
+                lay, moved = rest, True
+        if not moved:
+            break
+    return lay
+
+
 # ---------------------------------------------------------------- solution cells
 
 def match_solution(letters, cells):
@@ -275,13 +335,14 @@ def build(text):
         if lay is None:
             stuck.update(left)
             continue
+        lay = improve(keys, lay, rng)
         picks = pick_solution(sol_letters, lay.cells, rng)
         if picks is None:
             sol_failed += 1
             continue
         h, w, ratio = shape(lay.bounds)
         density = len(lay.cells) / (h * w)
-        score = lay.crossings * 2.5 + density * 30 - ratio * 8 - h * w * L_AREA + spread(picks) * 1.5
+        score = lay.crossings * L_CROSS + density * 30 - ratio * 8 - h * w * L_AREA + spread(picks) * 1.5
         if best is None or score > best[0]:
             best = (score, lay, picks)
 

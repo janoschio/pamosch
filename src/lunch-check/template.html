@@ -210,6 +210,9 @@ h1 .w>span{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.15,1) both;a
   .lede,.closing{grid-template-columns:1fr}
   .solution .label{display:none}
   .solution{justify-content:center}
+  .solution .boxes{width:100%;justify-content:center}
+  .solution .grp{display:grid;grid-template-columns:repeat(var(--per),minmax(0,clamp(22px,8vw,34px)))}
+  .solution .b{width:auto}
 }
 @media (max-width:420px){ .meter,.count small{display:none} }
 @media (max-height:600px){ .gift{width:110px} }
@@ -381,6 +384,7 @@ const solBoxes = [];
   let j = 0;
   P.groups.forEach(len => {
     const g = document.createElement('div'); g.className = 'grp';
+    g.style.setProperty('--per', Math.ceil(len / Math.ceil(len / 11)));   // phones: at most 11 boxes a row, rows evenly filled
     for (let k = 0; k < len; k++, j++) {
       const b = document.createElement('div'); b.className = 'b';
       b.innerHTML = '<span></span><i></i>'; b.children[1].textContent = j + 1;
