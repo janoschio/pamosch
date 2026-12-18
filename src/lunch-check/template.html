@@ -680,7 +680,8 @@ function build() {
     setTimeout(() => board.classList.remove('build'), last + 600);
   }
   started = true;
-  const firstWord = words.find(w => !solved.has(w.k)) || words[0];
+  const byNumber = [...words].sort((a, b) => a.n - b.n || (a.d === 'a' ? -1 : 1));  // start at clue 1
+  const firstWord = byNumber.find(w => !solved.has(w.k)) || byNumber[0];
   select(firstOpen(firstWord), firstWord.d);
   if (allDone()) setTimeout(() => finale(true), 1400);
 }
