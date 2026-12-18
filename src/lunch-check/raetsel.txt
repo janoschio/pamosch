@@ -26,20 +26,20 @@ GRUSS: Wir freuen uns auf die nächsten Projekte mit euch.
 
 VARIANTE: 8
 
-Location = Ein Überbegriff für Restaurants und Ortschaften, der für ordentlich Gesprächsstoff sorgte.
-pamosch = Zwei Designer:innen, ein Name.
-Quality = Tims Spezialgebiet, für das er sogar einen Chief-Titel trägt.
-Taschenlampe = «Wenn du eine App wärst, welche wärst du?» – Tobias' legendäre Antwort beim App-Kick-off.
+Location = Ein passender Überbegriff für Restaurants und Ortschaften.
+pamosch = Berüchtigter Namenskürzel vom Design Team?
+Quality = Tim stellt dies in jedem Austausch sicher.
+Taschenlampe = Was wäre Tobias, wenn er eine App wäre?
 Pizza = Die kulinarische Konstante unserer letzten In-Person-Workshops.
-Akzeptanzstellen = Klingt grässlich, ist fachlich korrekt und bis heute alternativlos.
+Akzeptanzstellen = Eine Bezeichnung für welche bis heute keine alternative gefunden wurde.
 Restaurantverzeichnis = Das Projekt, mit dem alles begann.
-GUKA = Vier Buchstaben für unser wohl kreativstes Teilprojekt.
-Top-up = Erst ausgeben, dann etwas bekommen.
-pensumsbasiert = Wer 80 % arbeitet, bekommt hier nicht 100 %.
+GUKA = In diesem Teilprojekt werden die Nutzer:innen kreativ.
+Top-up = Bei welchem Modell muss man zuerst konsumieren, um zu profitieren?
+pensumsbasiert = Wie muss etwas berechnet werden, damit 80 % zu 120 % Diskussionsbedarf führen?
 Standortfreigabe = Ohne sie tappt die App geografisch im Dunkeln.
 Restaurantdetailseite = Die letzte Station vor der kulinarischen Entscheidung.
 POC = Drei Buchstaben zwischen Idee und technischer Realität.
 Komponenten = Einmal gestalten, hundertmal verwenden.
 Designsystem = Damit wir nicht jeden Button neu erfinden müssen.
 Informationarchitektur = Wenn aus hundert guten Ideen eine sinnvolle App werden soll.
-Beitragsmodelle = Klingt überschaubar, bis man sämtliche Varianten visualisieren muss.
+Beitragsmodelle = Was bietet Arbeitgebern viel Flexibilität und uns viel Konzeptionsarbeit?
