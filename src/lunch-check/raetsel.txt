@@ -27,7 +27,7 @@ GRUSS: Wir freuen uns auf die nächsten Projekte mit euch.
 VARIANTE: 8
 
 Location = Ein passender Überbegriff für Restaurants und Ortschaften.
-pamosch = Berüchtigter Namenskürzel vom Design Team?
+pamosch = Name vom Design Team
 Quality = Tim stellt dies in jedem Austausch sicher.
 Taschenlampe = Was wäre Tobias, wenn er eine App wäre?
 Pizza = Die kulinarische Konstante unserer letzten In-Person-Workshops.
@@ -41,5 +41,5 @@ Restaurantdetailseite = Die letzte Station vor der kulinarischen Entscheidung.
 POC = Drei Buchstaben zwischen Idee und technischer Realität.
 Komponenten = Einmal gestalten, hundertmal verwenden.
 Designsystem = Damit wir nicht jeden Button neu erfinden müssen.
-Informationarchitektur = Wenn aus hundert guten Ideen eine sinnvolle App werden soll.
+Informationarchitektur = Die Grundlage für eine intuitive Navigation.
 Beitragsmodelle = Was bietet Arbeitgebern viel Flexibilität und uns viel Konzeptionsarbeit?
