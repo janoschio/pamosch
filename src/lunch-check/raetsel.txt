@@ -24,7 +24,7 @@ UNTERTITEL: Wir haben euch etwas eingepackt.
 GRUSS: Die Zusammenarbeit mit euch hat uns dieses Jahr viel Freude gemacht. Danke dafür.
 GRUSS: Wir freuen uns auf die nächsten Projekte mit euch.
 
-VARIANTE: 20
+VARIANTE: 1
 
 Location = Ein passender Überbegriff für Restaurants und Ortschaften.
 pamosch = Name vom Design Team
