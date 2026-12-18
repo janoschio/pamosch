@@ -21,8 +21,10 @@ LÖSUNGSWORT: Arbeitgebersubvention
 
 TITEL: Frohe Festtage, Lunch-Check!
 UNTERTITEL: Wir haben euch etwas eingepackt.
-GRUSS: Die Zusammenarbeit mit euch hat uns dieses Jahr viel Freude gemacht. Danke dafür.
-GRUSS: Wir freuen uns auf die nächsten Projekte mit euch.
+# GRUSS: jede Zeile ist ein Absatz; | macht innerhalb eines Absatzes einen Zeilenumbruch.
+GRUSS: Rätsel gelöst! Am liebsten knobeln wir aber mit euch zusammen.
+GRUSS: Danke für dieses tolle Jahr! | Die Zusammenarbeit ist eine echte Bereicherung und macht richtig Spass. Euer Teamspirit ist super, und wir fühlen uns sehr wohl bei euch.
+GRUSS: Wir freuen uns auf alles, was wir nächstes Jahr gemeinsam anpacken.
 
 VARIANTE: 1
 

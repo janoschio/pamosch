@@ -329,7 +329,11 @@ P.title.split(/\s+/).filter(Boolean).forEach((word, i) => {
   w.appendChild(s); $('title').append(w, ' ');
 });
 $('subtitle').textContent = P.subtitle;
-P.greeting.forEach(t => { const p = document.createElement('p'); p.textContent = t; $('msg').appendChild(p); });
+P.greeting.forEach(t => {   // one paragraph per GRUSS line; | is a line break
+  const p = document.createElement('p');
+  t.split('|').forEach((part, i) => { if (i) p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(part.trim())); });
+  $('msg').appendChild(p);
+});
 
 // ---------------------------------------------------------------- board
 const board = $('board');

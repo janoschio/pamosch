@@ -366,7 +366,8 @@ def finish(data, lay, picks):
     index = {p: i for i, p in enumerate(pos)}
     letters = ''.join(lay.cells[(r + r0, c + c0)] for r, c in pos)
 
-    starts = sorted({(r - r0, c - c0) for (r, c, d) in lay.placed.values()})
+    # numbered left to right (by column, then row), so clue 1 sits at the left edge
+    starts = sorted({(r - r0, c - c0) for (r, c, d) in lay.placed.values()}, key=lambda p: (p[1], p[0]))
     number = {p: n for n, p in enumerate(starts, 1)}
     words = []
     for wi, (r, c, d) in lay.placed.items():
@@ -435,8 +436,8 @@ def validate(p, data=None):
         todo += [q for q in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)) if q in cells]
     assert seen == set(cells), 'Raster ist nicht zusammenhängend'
 
-    # numbering: one number per start cell, row by row
-    starts = sorted({(w['r'], w['c']) for w in p['words']})
+    # numbering: one number per start cell, column by column (left to right)
+    starts = sorted({(w['r'], w['c']) for w in p['words']}, key=lambda q: (q[1], q[0]))
     for w in p['words']:
         assert w['n'] == starts.index((w['r'], w['c'])) + 1, 'Nummerierung'
 
